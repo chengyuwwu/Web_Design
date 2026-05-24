@@ -8,260 +8,322 @@
       content="個人作品集 — 前端開發與 UI 設計"
     />
     <title>你的名字 | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
   </head>
   <body>
-    <!-- 可替換：網站標題、導覽文案、各區塊內容與連結 -->
+  <a class="skip-link" href="#main">跳至主要內容</a>
 
-    <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="logo" href="#hero" aria-label="回到頁首">
+        <span class="logo-mark" aria-hidden="true">P</span>
+        <span class="logo-text">Portfolio</span>
+      </a>
 
-    <header class="site-header">
-      <div class="header-inner">
-        <a class="logo" href="#hero" aria-label="回到頁首">Portfolio</a>
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="開啟選單"
+      >
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
 
-        <button
-          type="button"
-          class="nav-toggle"
-          id="nav-toggle"
-          aria-expanded="false"
-          aria-controls="site-nav"
-          aria-label="開啟選單"
-        >
-          <span class="nav-toggle-bar" aria-hidden="true"></span>
-          <span class="nav-toggle-bar" aria-hidden="true"></span>
-        </button>
+      <nav class="site-nav" id="site-nav" aria-label="主要導覽">
+        <ul class="nav-list">
+          <li><a href="#about">關於</a></li>
+          <li><a href="#projects">作品</a></li>
+          <li><a href="#skills">技能</a></li>
+          <li><a href="#experience">經歷</a></li>
+          <li><a href="#footer">聯絡</a></li>
+        </ul>
+      </nav>
 
-        <nav class="site-nav" id="site-nav" aria-label="主要導覽">
-          <ul class="nav-list">
-            <li><a href="#about">關於</a></li>
-            <li><a href="#projects">作品</a></li>
-            <li><a href="#skills">技能</a></li>
-            <li><a href="#experience">經歷</a></li>
-            <li><a href="#footer">聯絡</a></li>
-          </ul>
-        </nav>
+      <button
+        type="button"
+        class="theme-toggle"
+        id="theme-toggle"
+        aria-label="切換淺色或深色主題"
+      ></button>
+    </div>
+  </header>
 
-        <button
-          type="button"
-          class="theme-toggle"
-          id="theme-toggle"
-          aria-label="切換淺色或深色主題"
-        ></button>
+  <main id="main">
+    <section id="hero" class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="hero-bg-blob hero-bg-blob--1"></span>
+        <span class="hero-bg-blob hero-bg-blob--2"></span>
       </div>
-    </header>
 
-    <main id="main">
-      <section id="hero" class="hero section">
-        <div class="hero-inner reveal">
-          <p class="eyebrow">Front-end · UI/UX</p>
-          <h1 class="hero-title">你的名字</h1>
-          <p class="hero-slogan">
-            用程式與設計，把複雜變簡單，把想法變成可觸及的體驗。
+      <div class="hero-inner reveal">
+        <p class="hero-eyebrow">Front-end · UI/UX</p>
+        <h1 class="hero-title">
+          <span class="hero-title-line">你的</span>
+          <span class="hero-title-line hero-title-line--accent">作品集</span>
+        </h1>
+        <p class="hero-lead">
+          好幾年在同一套程式裡打磨，<em>在</em>同一種版型上試錯。有些東西不會過時，因為它們從來不是<em>一種</em>潮流。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">看看我的作品</a>
+          <a class="btn btn-outline" href="#footer">聯絡我</a>
+        </div>
+      </div>
+
+      <a class="hero-scroll" href="#about" aria-label="向下捲動至關於區塊">
+        <span class="hero-scroll-label">Scroll</span>
+        <span class="hero-scroll-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>語意化 HTML</span>
+        <span>·</span>
+        <span>可維護 CSS</span>
+        <span>·</span>
+        <span>穩健 JavaScript</span>
+        <span>·</span>
+        <span>RWD 版型</span>
+        <span>·</span>
+        <span>無障礙設計</span>
+        <span>·</span>
+        <span>細節打磨</span>
+        <span>·</span>
+        <span>語意化 HTML</span>
+        <span>·</span>
+        <span>可維護 CSS</span>
+        <span>·</span>
+        <span>穩健 JavaScript</span>
+        <span>·</span>
+        <span>RWD 版型</span>
+        <span>·</span>
+        <span>無障礙設計</span>
+        <span>·</span>
+        <span>細節打磨</span>
+        <span>·</span>
+      </div>
+    </div>
+
+    <section id="about" class="section section-about">
+      <div class="container">
+        <div class="about-split reveal">
+          <header class="section-header section-header--flush">
+            <p class="section-kicker">關於我</p>
+            <h2>
+              我不只是寫程式，<em>更</em>在意體驗能不能被感受到。
+            </h2>
+          </header>
+          <div class="about-copy">
+            <p>
+              就像你不會把每頓飯都做成宴會，我也<em>不</em>追求過度華麗的介面——但要讓人願意多停留幾秒、多點一次，細節就得夠誠實。
+            </p>
+            <p>
+              我習慣從語意化結構出發，用 Grid 與 Flex 把版面撐穩，再用一點點動效讓畫面有呼吸，而不是喧賓奪主。
+            </p>
+          </div>
+        </div>
+
+        <ul class="pillars" aria-label="工作方式">
+          <li class="pillar reveal">
+            <span class="pillar-num" aria-hidden="true">01</span>
+            <h3>結構先行</h3>
+            <p>HTML 先對了，後面的 CSS 與 JS 才跟得上。</p>
+          </li>
+          <li class="pillar reveal">
+            <span class="pillar-num" aria-hidden="true">02</span>
+            <h3>版面有節奏</h3>
+            <p>留白、字級、對比——讓眼睛知道該往哪看。</p>
+          </li>
+          <li class="pillar reveal">
+            <span class="pillar-num" aria-hidden="true">03</span>
+            <h3>互動有分寸</h3>
+            <p>Hover、捲動、焦點：夠明顯，但不吵鬧。</p>
+          </li>
+          <li class="pillar reveal">
+            <span class="pillar-num" aria-hidden="true">04</span>
+            <h3>交付可維護</h3>
+            <p>命名清楚、模組分明，下一個接手的人會感謝你。</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects" class="section section-projects">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-kicker">精選作品</p>
+          <h2>有些日子偏實作，有些日子偏設計——本質都是把想法做成真的。</h2>
+          <p class="section-lead">
+            三個代表性專案；將標題、描述與預覽圖替換為你的真實作品。
           </p>
-        </div>
-        <div class="hero-decoration" aria-hidden="true"></div>
-      </section>
+        </header>
 
-      <section id="about" class="section section-about">
-        <div class="container">
-          <header class="section-header reveal">
-            <h2>關於我</h2>
-            <p class="section-lead">
-              簡短介紹你的背景、正在專注的方向，以及你如何看待產品與使用者。
-            </p>
-          </header>
-          <div class="about-grid">
-            <div class="about-card reveal">
-              <h3>背景</h3>
+        <div class="projects-showcase">
+          <article class="project-panel project-panel--1 reveal">
+            <div
+              class="project-panel-visual"
+              role="img"
+              aria-label="作品一預覽圖佔位"
+            ></div>
+            <div class="project-panel-body">
+              <h3>響應式品牌官網</h3>
               <p>
-                我專注於語意化 HTML、可維護的 CSS 與穩健的 JavaScript，
-                喜歡在細節裡打磨質感，讓介面既好看也好用。
+                以 Grid 與 Flex 打造多斷點版面，兼顧效能與可讀性，並落實基礎 SEO 與無障礙標記。
+              </p>
+              <ul class="tags" aria-label="使用技術">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project-panel project-panel--2 reveal">
+            <div
+              class="project-panel-visual"
+              role="img"
+              aria-label="作品二預覽圖佔位"
+            ></div>
+            <div class="project-panel-body">
+              <h3>互動式儀表板</h3>
+              <p>
+                資料視覺化與篩選互動，採模組化結構方便擴充，並維持鍵盤操作與焦點順序清晰。
+              </p>
+              <ul class="tags" aria-label="使用技術">
+                <li>JavaScript</li>
+                <li>CSS</li>
+                <li>API</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project-panel project-panel--3 reveal">
+            <div
+              class="project-panel-visual"
+              role="img"
+              aria-label="作品三預覽圖佔位"
+            ></div>
+            <div class="project-panel-body">
+              <h3>設計系統元件庫</h3>
+              <p>
+                定義色彩、字級與間距權杖，統一按鈕、卡片與表單樣式，讓團隊產出一致且可重複使用。
+              </p>
+              <ul class="tags" aria-label="使用技術">
+                <li>CSS</li>
+                <li>Design</li>
+                <li>Docs</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band" aria-label="作品邀請">
+      <div class="container cta-band-inner reveal">
+        <p class="cta-band-kicker">一句話</p>
+        <p class="cta-band-text">把複雜變簡單，把想法變成<em>可觸及</em>的體驗。</p>
+        <a class="btn btn-primary btn-lg" href="#footer">來聊聊</a>
+      </div>
+    </section>
+
+    <section id="skills" class="section section-skills">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-kicker">技能</p>
+          <h2>工具箱裡的東西——<em>夠用</em>就好，但要用得漂亮。</h2>
+        </header>
+        <ul class="skills-grid">
+          <li class="skill-item reveal">HTML</li>
+          <li class="skill-item reveal">CSS</li>
+          <li class="skill-item reveal">JavaScript</li>
+          <li class="skill-item reveal">Python</li>
+          <li class="skill-item reveal">Git</li>
+          <li class="skill-item reveal">Figma</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="experience" class="section section-experience">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-kicker">經歷</p>
+          <h2>比賽、檢定與活動——每一步都算數。</h2>
+        </header>
+        <ul class="timeline">
+          <li class="timeline-item reveal">
+            <time class="timeline-date" datetime="2024-05">2024 · 五月</time>
+            <div class="timeline-body">
+              <h3>全國網頁設計競賽 · 佳作</h3>
+              <p>
+                與團隊完成單頁式作品，著重資訊層級與 RWD，評審肯定互動細節與程式結構清晰度。
               </p>
             </div>
-            <div class="about-card reveal">
-              <h3>專業</h3>
+          </li>
+          <li class="timeline-item reveal">
+            <time class="timeline-date" datetime="2023-11">2023 · 十一月</time>
+            <div class="timeline-body">
+              <h3>Python 能力檢定 · 通過</h3>
               <p>
-                從版型與元件設計到互動與可及性，我習慣以使用者為中心迭代，
-                並與設計、後端協作讓專案順利落地。
+                熟練基礎語法、資料結構與檔案處理，能將腳本思維應用在小型自動化與後端協作。
               </p>
             </div>
-          </div>
-        </div>
-      </section>
+          </li>
+          <li class="timeline-item reveal">
+            <time class="timeline-date" datetime="2023-03">2023 · 三月</time>
+            <div class="timeline-body">
+              <h3>校園黑客松 · 參與</h3>
+              <p>
+                48 小時內從發想到原型，負責前端版型與動效，練習在有限時間內溝通與取捨。
+              </p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
 
-      <section id="projects" class="section section-projects">
-        <div class="container">
-          <header class="section-header reveal">
-            <h2>精選作品</h2>
-            <p class="section-lead">
-              三個代表性專案；將下方標題、描述與圖片替換為你的真實作品。
-            </p>
-          </header>
+  <footer id="footer" class="site-footer">
+    <div class="container footer-inner reveal">
+      <div class="footer-cta">
+        <p class="footer-kicker">¿Qué te trae por aquí?</p>
+        <h2>想聊聊嗎？</h2>
+        <p class="footer-lead">
+          告訴我你在找什麼——合作、實習或單純交流，我都很樂意聽。
+        </p>
+        <a class="btn btn-primary btn-lg" href="mailto:hello@example.com">寄信給我</a>
+      </div>
 
-          <div class="projects-grid">
-            <article class="project-card reveal">
-              <div
-                class="project-thumb"
-                role="img"
-                aria-label="作品一預覽圖佔位"
-              ></div>
-              <div class="project-body">
-                <h3>響應式品牌官網</h3>
-                <p>
-                  以 Grid 與 Flex 打造多斷點版面，兼顧效能與可讀性，
-                  並落實基礎 SEO 與無障礙標記。
-                </p>
-                <ul class="tags" aria-label="使用技術">
-                  <li>HTML</li>
-                  <li>CSS</li>
-                  <li>JavaScript</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="project-card reveal">
-              <div
-                class="project-thumb project-thumb--alt"
-                role="img"
-                aria-label="作品二預覽圖佔位"
-              ></div>
-              <div class="project-body">
-                <h3>互動式儀表板</h3>
-                <p>
-                  資料視覺化與篩選互動，採模組化結構方便擴充，
-                  並維持鍵盤操作與焦點順序清晰。
-                </p>
-                <ul class="tags" aria-label="使用技術">
-                  <li>JavaScript</li>
-                  <li>CSS</li>
-                  <li>API</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="project-card reveal">
-              <div
-                class="project-thumb project-thumb--alt2"
-                role="img"
-                aria-label="作品三預覽圖佔位"
-              ></div>
-              <div class="project-body">
-                <h3>設計系統元件庫</h3>
-                <p>
-                  定義色彩、字級與間距權杖，統一按鈕、卡片與表單樣式，
-                  讓團隊產出一致且可重複使用。
-                </p>
-                <ul class="tags" aria-label="使用技術">
-                  <li>CSS</li>
-                  <li>Design</li>
-                  <li>Docs</li>
-                </ul>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="skills" class="section section-skills">
-        <div class="container">
-          <header class="section-header reveal">
-            <h2>技能</h2>
-            <p class="section-lead">
-              我擅長的技術棧與工具；可依你的履歷調整項目與排序。
-            </p>
-          </header>
-          <ul class="skills-grid">
-            <li class="skill-item reveal">HTML</li>
-            <li class="skill-item reveal">CSS</li>
-            <li class="skill-item reveal">JavaScript</li>
-            <li class="skill-item reveal">Python</li>
-            <li class="skill-item reveal">Git</li>
-            <li class="skill-item reveal">Figma</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="experience" class="section section-experience">
-        <div class="container">
-          <header class="section-header reveal">
-            <h2>經歷</h2>
-            <p class="section-lead">
-              比賽、檢定與活動紀錄；請替換為你的真實項目與日期。
-            </p>
-          </header>
-          <ul class="timeline">
-            <li class="timeline-item reveal">
-              <time class="timeline-date" datetime="2024-05"
-                >2024 · 五月</time
-              >
-              <div class="timeline-body">
-                <h3>全國網頁設計競賽 · 佳作</h3>
-                <p>
-                  與團隊完成單頁式作品，著重資訊層級與 RWD，
-                  評審肯定互動細節與程式結構清晰度。
-                </p>
-              </div>
-            </li>
-            <li class="timeline-item reveal">
-              <time class="timeline-date" datetime="2023-11"
-                >2023 · 十一月</time
-              >
-              <div class="timeline-body">
-                <h3>Python 能力檢定 · 通過</h3>
-                <p>
-                  熟練基礎語法、資料結構與檔案處理，
-                  能將腳本思維應用在小型自動化與後端協作。
-                </p>
-              </div>
-            </li>
-            <li class="timeline-item reveal">
-              <time class="timeline-date" datetime="2023-03"
-                >2023 · 三月</time
-              >
-              <div class="timeline-body">
-                <h3>校園黑客松 · 參與</h3>
-                <p>
-                  48 小時內從發想到原型，負責前端版型與動效，
-                  練習在有限時間內溝通與取捨。
-                </p>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </section>
-    </main>
-
-    <footer id="footer" class="site-footer section">
-      <div class="container footer-inner reveal">
-        <div class="footer-brand">
-          <p class="footer-name">你的名字</p>
-          <p class="footer-tagline">持續學習 · 實作 · 分享</p>
-        </div>
+      <div class="footer-links">
+        <p class="footer-name">你的名字</p>
+        <p class="footer-tagline">持續學習 · 實作 · 分享</p>
         <ul class="social-list" aria-label="社群連結">
           <li>
-            <a href="https://github.com/" rel="noopener noreferrer" target="_blank"
-              >GitHub</a
-            >
+            <a href="https://github.com/" rel="noopener noreferrer" target="_blank">GitHub</a>
           </li>
           <li>
-            <a
-              href="https://www.linkedin.com/"
-              rel="noopener noreferrer"
-              target="_blank"
-              >LinkedIn</a
-            >
+            <a href="https://www.linkedin.com/" rel="noopener noreferrer" target="_blank">LinkedIn</a>
           </li>
           <li>
             <a href="mailto:hello@example.com">Email</a>
           </li>
         </ul>
         <p class="copyright">
-          <small
-            >&copy; <span id="year"></span> 你的名字. 保留所有權利。</small
-          >
+          <small>&copy; <span id="year"></span> 你的名字. 保留所有權利。</small>
         </p>
       </div>
-    </footer>
+    </div>
+  </footer>
   </body>
 </html>

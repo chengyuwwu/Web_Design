@@ -25,23 +25,20 @@
   }
 
   function getPreferredTheme() {
-    if (window.matchMedia("(prefers-color-scheme: light)").matches) {
-      return "light";
-    }
-    return "dark";
+    return "light";
   }
 
   function applyTheme(theme) {
     const root = document.documentElement;
-    if (theme === "light") {
-      root.setAttribute("data-theme", "light");
+    if (theme === "dark") {
+      root.setAttribute("data-theme", "dark");
     } else {
       root.removeAttribute("data-theme");
     }
     if (themeToggle) {
       themeToggle.setAttribute(
         "aria-label",
-        theme === "light" ? "切換為深色主題" : "切換為淺色主題"
+        theme === "dark" ? "切換為淺色主題" : "切換為深色主題"
       );
     }
   }
@@ -53,8 +50,9 @@
   }
 
   function toggleTheme() {
-    const isLight = document.documentElement.getAttribute("data-theme") === "light";
-    const next = isLight ? "dark" : "light";
+    const isDark =
+      document.documentElement.getAttribute("data-theme") === "dark";
+    const next = isDark ? "light" : "dark";
     applyTheme(next);
     setStoredTheme(next);
   }
@@ -98,7 +96,7 @@
   }
 
   function initSmoothScroll() {
-    const links = document.querySelectorAll('.site-nav a[href^="#"]');
+    const links = document.querySelectorAll('a[href^="#"]');
     links.forEach(function (anchor) {
       anchor.addEventListener("click", function (e) {
         const id = anchor.getAttribute("href");
@@ -165,6 +163,18 @@
     }
   }
 
+  function initHeaderScroll() {
+    const headerEl = document.getElementById("site-header");
+    if (!headerEl) return;
+
+    function update() {
+      headerEl.classList.toggle("is-scrolled", window.scrollY > 40);
+    }
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initTheme();
     if (themeToggle) {
@@ -174,5 +184,6 @@
     initSmoothScroll();
     initReveal();
     initYear();
+    initHeaderScroll();
   });
 })();
